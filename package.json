@@ -1,0 +1,56 @@
+{
+  "name": "quecrayon",
+  "version": "0.1.0",
+  "description": "QueCrayon (雀绘) — Hand-drawn crayon & pastel storybook Vue 3 + TypeScript UI component library powered by live SVG filters.",
+  "keywords": [
+    "vue3",
+    "vue",
+    "typescript",
+    "ui",
+    "components",
+    "crayon",
+    "hand-drawn",
+    "svg-filter",
+    "quecrayon"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/quecrayon.cjs",
+  "module": "./dist/quecrayon.js",
+  "types": "./dist/types/index.d.ts",
+  "style": "./dist/style.css",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/quecrayon.js",
+      "require": "./dist/quecrayon.cjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:lib",
+    "build:lib": "vite build --config vite.lib.config.ts && vue-tsc -p tsconfig.lib.json && node scripts/clean-types.mjs",
+    "build:docs": "vue-tsc --noEmit && vite build --outDir dist-docs",
+    "preview": "vite preview --outDir dist-docs",
+    "prepublishOnly": "npm run build:lib"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.7",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.2.0"
+  }
+}

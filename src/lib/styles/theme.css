@@ -1,0 +1,246 @@
+/* =========================================================
+ * QueCrayon (雀绘) Design Tokens & Base Styles
+ * Inspired by rough crayon / chalk chibi storybook art
+ * ========================================================= */
+
+:root,
+[data-qc-palette='qingque'] {
+  --qc-ink: #3c322c;
+  --qc-ink-soft: #71625a;
+  --qc-ink-muted: #9b8e86;
+  --qc-line-soft: rgba(60, 50, 44, 0.22);
+  --qc-paper: #fffdf8;
+  --qc-paper-warm: #f7f1e7;
+  --qc-paper-deep: #efe7da;
+
+  /* Semantic pastel palette */
+  --qc-primary: #729a95;
+  --qc-primary-light: #dcebe7;
+  --qc-primary-hover: #628b86;
+
+  --qc-success: #79a684;
+  --qc-success-light: #e0efe3;
+
+  --qc-warning: #dfb359;
+  --qc-warning-light: #fbf0d3;
+
+  --qc-danger: #c6696e;
+  --qc-danger-light: #f6dfe0;
+
+  --qc-info: #8a9bb0;
+  --qc-info-light: #e5ebf2;
+
+  --qc-blush: #ef9e9e;
+  --qc-white: #ffffff;
+
+  --qc-font: 'PingFang SC', 'Hiragino Maru Gothic ProN', 'Yuanti SC', 'STYuanti', 'Microsoft YaHei', sans-serif;
+  --qc-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --qc-radius-sm: 8px;
+  --qc-radius-md: 12px;
+  --qc-radius-lg: 16px;
+  --qc-shadow-float: 4px 5px 0 rgba(60, 50, 44, 0.14);
+}
+
+[data-qc-palette='fuxuan'] {
+  --qc-ink: #3f2d3e;
+  --qc-ink-soft: #785d76;
+  --qc-ink-muted: #a48ca2;
+  --qc-line-soft: rgba(63, 45, 62, 0.22);
+  --qc-paper: #fefbff;
+  --qc-paper-warm: #f7eff8;
+  --qc-paper-deep: #eee2f1;
+
+  --qc-primary: #c87fa4;
+  --qc-primary-light: #f6e2ed;
+  --qc-primary-hover: #b86d94;
+
+  --qc-success: #7da99d;
+  --qc-success-light: #e0f0eb;
+
+  --qc-warning: #dfb565;
+  --qc-warning-light: #fbf0d4;
+
+  --qc-danger: #cc6b86;
+  --qc-danger-light: #f8dfe7;
+
+  --qc-info: #8c85b8;
+  --qc-info-light: #e7e5f6;
+  --qc-blush: #f29db8;
+}
+
+[data-qc-palette='huohuo'] {
+  --qc-ink: #2f3b36;
+  --qc-ink-soft: #5d7068;
+  --qc-ink-muted: #8b9e96;
+  --qc-line-soft: rgba(47, 59, 54, 0.22);
+  --qc-paper: #fbfffc;
+  --qc-paper-warm: #eff7f2;
+  --qc-paper-deep: #e2efe7;
+
+  --qc-primary: #6aa68c;
+  --qc-primary-light: #d9efe5;
+  --qc-primary-hover: #58957a;
+
+  --qc-success: #7aa677;
+  --qc-success-light: #e2f1e0;
+
+  --qc-warning: #e0ba62;
+  --qc-warning-light: #fbf1d4;
+
+  --qc-danger: #cb6f66;
+  --qc-danger-light: #f7e1de;
+
+  --qc-info: #6fa3ad;
+  --qc-info-light: #dceef1;
+  --qc-blush: #f0a496;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--qc-font);
+  color: var(--qc-ink);
+  background-color: var(--qc-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+.qc-paper-grain {
+  background-image:
+    radial-gradient(rgba(60, 50, 44, 0.042) 1px, transparent 0),
+    radial-gradient(rgba(60, 50, 44, 0.026) 1px, transparent 0);
+  background-size: 22px 22px, 13px 13px;
+  background-position: 0 0, 6px 7px;
+}
+
+/* Global warm paper scrollbar (no native Windows arrows) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--qc-paper-warm);
+  border-left: 1.5px dashed var(--qc-line-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--qc-primary-light);
+  border: 2px solid var(--qc-ink);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--qc-primary);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 2-frame hand-drawn boiling animation (opt-in via [data-qc-boil="on"]) */
+@keyframes qc-hand-boil {
+  0%, 49% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50%, 100% {
+    translate: 0.45px -0.35px;
+    rotate: -0.16deg;
+  }
+}
+
+:where([data-qc-boil='on']) :where(.qc-surface-frame, .qc-icon-svg) {
+  animation: qc-hand-boil 0.54s steps(1, end) infinite;
+}
+
+/* Reusable semantic utilities inside library */
+.qc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.qc-interactive {
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.14s ease;
+}
+
+.qc-interactive:hover:not(:disabled):not(.is-disabled) {
+  transform: translateY(-1.5px) rotate(-0.45deg);
+}
+
+.qc-interactive:active:not(:disabled):not(.is-disabled) {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Keep badge sup moving in lockstep with an interactive child (e.g. QcButton) */
+@supports selector(:has(*)) {
+  .qc-badge:has(> .qc-interactive) {
+    transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .qc-badge:has(> .qc-interactive:hover:not(:disabled):not(.is-disabled)) {
+    transform: translateY(-1.5px) rotate(-0.45deg);
+  }
+
+  .qc-badge:has(> .qc-interactive:active:not(:disabled):not(.is-disabled)) {
+    transform: translateY(1px) scale(0.97);
+  }
+
+  .qc-badge > .qc-interactive:hover:not(:disabled):not(.is-disabled),
+  .qc-badge > .qc-interactive:active:not(:disabled):not(.is-disabled) {
+    transform: none;
+  }
+}
+
+.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+/* Message toast portal */
+.qc-message-container {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  width: min(92vw, 420px);
+}
+
+.qc-message-item {
+  pointer-events: auto;
+  animation: qc-msg-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes qc-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
