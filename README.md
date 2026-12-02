@@ -2,6 +2,9 @@
 
 灵感源自《崩坏：星穹铁道》青雀与日系蜡笔涂鸦绘本画风的 **Vue 3 + TypeScript** 组件库。内置 53 个手绘组件与命令式 `QcMessage`，所有边框、水彩底色、图标与趣味组件均由实时 SVG 蜡笔滤镜生成，零外部 UI 依赖、零系统 Emoji。
 
+- **在线交互文档 & AI Skills 技能包**：https://1052088090.github.io/quecrayon/
+- **GitHub 仓库**：https://github.com/1052088090/quecrayon
+
 ## 安装
 
 ```bash

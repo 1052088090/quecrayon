@@ -14,6 +14,14 @@
     "quecrayon"
   ],
   "license": "MIT",
+  "homepage": "https://1052088090.github.io/quecrayon/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1052088090/quecrayon.git"
+  },
+  "bugs": {
+    "url": "https://github.com/1052088090/quecrayon/issues"
+  },
   "type": "module",
   "main": "./dist/quecrayon.cjs",
   "module": "./dist/quecrayon.js",
