@@ -47,7 +47,7 @@
       </div>
     </DemoBlock>
 
-    <QcDivider content-position="left">组件家族一览（共 46 个）</QcDivider>
+    <QcDivider content-position="left">组件家族一览（共 54 个）</QcDivider>
 
     <div class="doc-grid-2">
       <QcCard v-for="cat in categories" :key="cat.key" :header="cat.title" shadow>
@@ -88,9 +88,10 @@ const categories = [
   { key: 'form', title: 'Form 表单组件', items: ['QcInput', 'QcSelect', 'QcCheckbox', 'QcRadioGroup', 'QcSwitch', 'QcSlider', 'QcForm', 'QcFormItem'] },
   { key: 'date', title: 'Date 日期与日历', items: ['QcJournalCalendar', 'QcDatePicker (date)', 'QcDatePicker (daterange)', 'QcCalendar'] },
   { key: 'data', title: 'Data 数据展示', items: ['QcTable', 'QcCard', 'QcPagination', 'QcProgress', 'QcEmpty'] },
+  { key: 'content', title: 'Code & Markdown 代码与文档', items: ['QcCodeBlock', 'QcMarkdownViewer', 'QcMarkdownEditor'] },
   { key: 'navigation', title: 'Navigation 导航', items: ['QcTabs', 'QcMenu', 'QcBreadcrumb', 'QcDropdown', 'QcSteps'] },
   { key: 'feedback', title: 'Feedback 反馈', items: ['QcDialog', 'QcDrawer', 'QcMessage', 'QcAlert', 'QcTooltip', 'QcPopover'] },
-  { key: 'fun', title: 'Fun 趣味手绘', items: ['QcTileDraw', 'QcGachaWheel', 'QcPomodoro', 'QcBubbleWrap', 'QcFlipCard', 'QcPolaroid', 'QcTearCalendar', 'QcFortuneJar', 'QcDoodlePad', 'QcTicket', 'QcMoodPicker', 'QcStickyNote', 'QcScratchCard', 'QcStamp', 'QcRate', 'QcSegmented', 'QcSpeechBubble', 'QcTimeline'] }
+  { key: 'fun', title: 'Fun 趣味手绘', items: ['QcWoodenFish', 'QcDice', 'QcEnvelope', 'QcTapePlayer', 'QcCheckinGrid', 'QcTileDraw', 'QcGachaWheel', 'QcPomodoro', 'QcBubbleWrap', 'QcFlipCard', 'QcPolaroid', 'QcTearCalendar', 'QcFortuneJar', 'QcDoodlePad', 'QcTicket', 'QcMoodPicker', 'QcStickyNote', 'QcScratchCard', 'QcStamp', 'QcRate', 'QcSegmented', 'QcSpeechBubble', 'QcTimeline'] }
 ]
 
 const quickCode = `import { createApp } from 'vue'

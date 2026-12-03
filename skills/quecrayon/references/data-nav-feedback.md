@@ -47,6 +47,31 @@ Complete self-contained spiral-bound storybook journal calendar featuring 5 top 
 - **Props**: `description?: string`.
 - **Slots**: `default` (action area below description).
 
+### `QcCodeBlock`
+Zero-dependency hand-drawn syntax highlighter supporting `vue`, `html`, `ts`, `js`, `css`, `json`, `bash`, `python`, `markdown`, and `text`.
+- **Props**:
+  - `code: string`
+  - `language?: QcCodeLanguage` (default `'ts'`)
+  - `filename?: string`
+  - `showLineNumbers?: boolean` (default `true`)
+  - `highlightLines?: number[]` (1-based line numbers highlighted with warm crayon wash)
+  - `copyable?: boolean` (default `true`)
+  - `showHeader?: boolean` (default `true`)
+  - `wrap?: boolean` (default `false`)
+  - `maxHeight?: string`
+- **Emits**: `copy(code: string)`.
+- **Helper utilities**: `highlightCode(code, language)`, `highlightLinesHtml(code, language)`.
+
+### `QcMarkdownViewer`
+Zero-dependency XSS-safe GFM Markdown viewer with syntax-highlighted fenced code blocks, tables, task lists, blockquotes, and optional clickable TOC.
+- **Props**:
+  - `content: string`
+  - `bordered?: boolean` (default `true`)
+  - `title?: string`
+  - `maxHeight?: string`
+  - `showToc?: boolean` (default `false`)
+- **Helper utilities**: `renderMarkdown(markdown)`, `extractMarkdownHeadings(markdown)`.
+
 ---
 
 ## Navigation Components

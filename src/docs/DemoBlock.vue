@@ -21,14 +21,14 @@
     </div>
 
     <div v-if="showCode" class="demo-block__code">
-      <pre><code>{{ code }}</code></pre>
+      <pre><code v-html="highlightedCode" /></pre>
     </div>
   </QcSurface>
 </template>
 
 <script setup lang="ts">
-import { ref, useId } from 'vue'
-import { QcIcon, QcSurface, QcMessage } from '@/lib'
+import { computed, ref, useId } from 'vue'
+import { QcIcon, QcSurface, QcMessage, highlightCode } from '@/lib'
 
 const props = defineProps<{
   title: string
@@ -38,6 +38,7 @@ const props = defineProps<{
 
 const uid = useId()
 const showCode = ref(false)
+const highlightedCode = computed(() => highlightCode(props.code, 'vue'))
 
 async function copyCode() {
   try {

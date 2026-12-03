@@ -20,6 +20,7 @@ import QcSlider from './components/form/QcSlider.vue'
 import QcDatePicker from './components/form/QcDatePicker.vue'
 import QcForm from './components/form/QcForm.vue'
 import QcFormItem from './components/form/QcFormItem.vue'
+import QcMarkdownEditor from './components/form/QcMarkdownEditor.vue'
 
 import QcCard from './components/data/QcCard.vue'
 import QcTable from './components/data/QcTable.vue'
@@ -28,6 +29,8 @@ import QcProgress from './components/data/QcProgress.vue'
 import QcCalendar from './components/data/QcCalendar.vue'
 import QcJournalCalendar from './components/data/QcJournalCalendar.vue'
 import QcEmpty from './components/data/QcEmpty.vue'
+import QcCodeBlock from './components/data/QcCodeBlock.vue'
+import QcMarkdownViewer from './components/data/QcMarkdownViewer.vue'
 
 import QcTabs from './components/navigation/QcTabs.vue'
 import QcMenu from './components/navigation/QcMenu.vue'
@@ -60,6 +63,11 @@ import QcPomodoro from './components/fun/QcPomodoro.vue'
 import QcFlipCard from './components/fun/QcFlipCard.vue'
 import QcPolaroid from './components/fun/QcPolaroid.vue'
 import QcBubbleWrap from './components/fun/QcBubbleWrap.vue'
+import QcWoodenFish from './components/fun/QcWoodenFish.vue'
+import QcDice from './components/fun/QcDice.vue'
+import QcEnvelope from './components/fun/QcEnvelope.vue'
+import QcTapePlayer from './components/fun/QcTapePlayer.vue'
+import QcCheckinGrid from './components/fun/QcCheckinGrid.vue'
 
 const components: Record<string, Component> = {
   QcFilters,
@@ -79,6 +87,7 @@ const components: Record<string, Component> = {
   QcDatePicker,
   QcForm,
   QcFormItem,
+  QcMarkdownEditor,
   QcCard,
   QcTable,
   QcPagination,
@@ -86,6 +95,8 @@ const components: Record<string, Component> = {
   QcCalendar,
   QcJournalCalendar,
   QcEmpty,
+  QcCodeBlock,
+  QcMarkdownViewer,
   QcTabs,
   QcMenu,
   QcBreadcrumb,
@@ -113,7 +124,12 @@ const components: Record<string, Component> = {
   QcPomodoro,
   QcFlipCard,
   QcPolaroid,
-  QcBubbleWrap
+  QcBubbleWrap,
+  QcWoodenFish,
+  QcDice,
+  QcEnvelope,
+  QcTapePlayer,
+  QcCheckinGrid
 }
 
 export const QueCrayon = {
@@ -142,6 +158,7 @@ export {
   QcDatePicker,
   QcForm,
   QcFormItem,
+  QcMarkdownEditor,
   QcCard,
   QcTable,
   QcPagination,
@@ -149,6 +166,8 @@ export {
   QcCalendar,
   QcJournalCalendar,
   QcEmpty,
+  QcCodeBlock,
+  QcMarkdownViewer,
   QcTabs,
   QcMenu,
   QcBreadcrumb,
@@ -177,7 +196,12 @@ export {
   QcPomodoro,
   QcFlipCard,
   QcPolaroid,
-  QcBubbleWrap
+  QcBubbleWrap,
+  QcWoodenFish,
+  QcDice,
+  QcEnvelope,
+  QcTapePlayer,
+  QcCheckinGrid
 }
 
 export type { QcRoughness } from './core/QcFilters.vue'
@@ -200,5 +224,10 @@ export type { FortuneSlip } from './components/fun/QcFortuneJar.vue'
 export type { QcTicketTone } from './components/fun/QcTicket.vue'
 export type { QcMoodValue } from './components/fun/QcMoodPicker.vue'
 export type { QcJournalTodo } from './components/data/QcJournalCalendar.vue'
+export type { QcCodeLanguage } from './core/highlight'
+export type { QcMarkdownHeading } from './core/markdown'
+export type { QcMarkdownEditorMode } from './components/form/QcMarkdownEditor.vue'
+export { highlightCode, highlightLinesHtml } from './core/highlight'
+export { renderMarkdown, extractMarkdownHeadings } from './core/markdown'
 
 export default QueCrayon

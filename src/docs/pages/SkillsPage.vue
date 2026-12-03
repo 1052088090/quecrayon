@@ -183,7 +183,7 @@ async function copyText(text: string, successMsg: string) {
 
 function copyFullBundle() {
   const bundle = [skillMainRaw, refCoreRaw, refDataRaw, refFunRaw].join('\n\n---\n\n')
-  copyText(bundle, '已复制完整 QueCrayon Skill（含全部 54 个组件参考）')
+  copyText(bundle, '已复制完整 QueCrayon Skill（含全部 57 个组件参考）')
 }
 
 function downloadFile(filename: string, content: string) {

@@ -244,3 +244,38 @@ body {
     transform: translateY(0) scale(1);
   }
 }
+
+/* Storybook syntax highlighting tokens (theme-aware across all palettes) */
+.qc-tok-comment {
+  color: var(--qc-ink-muted);
+  font-style: italic;
+}
+.qc-tok-keyword {
+  color: var(--qc-danger);
+  font-weight: 700;
+}
+.qc-tok-string {
+  color: var(--qc-success);
+}
+.qc-tok-number {
+  color: #b4781f;
+  font-weight: 700;
+}
+.qc-tok-type {
+  color: var(--qc-primary);
+  font-weight: 700;
+}
+.qc-tok-func {
+  color: #53719a;
+  font-weight: 700;
+}
+.qc-tok-tag {
+  color: var(--qc-danger);
+  font-weight: 700;
+}
+.qc-tok-attr {
+  color: var(--qc-primary);
+}
+.qc-tok-punct {
+  color: var(--qc-ink-soft);
+}

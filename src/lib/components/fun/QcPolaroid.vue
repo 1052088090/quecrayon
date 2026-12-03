@@ -39,10 +39,10 @@
           </slot>
         </div>
 
-        <figcaption class="qc-polaroid__cap">
+        <div class="qc-polaroid__cap">
           <span class="qc-polaroid__title">{{ caption }}</span>
           <span v-if="date" class="qc-polaroid__date">{{ date }}</span>
-        </figcaption>
+        </div>
       </div>
     </QcSurface>
   </figure>

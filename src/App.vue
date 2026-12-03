@@ -55,6 +55,7 @@
         <DataPage v-else-if="activeSection === 'data'" />
         <NavigationPage v-else-if="activeSection === 'navigation'" />
         <FeedbackPage v-else-if="activeSection === 'feedback'" />
+        <ContentPage v-else-if="activeSection === 'content'" />
         <FunPage v-else-if="activeSection === 'fun'" />
         <SkillsPage v-else-if="activeSection === 'skills'" />
       </main>
@@ -92,6 +93,7 @@ import DatePage from './docs/pages/DatePage.vue'
 import DataPage from './docs/pages/DataPage.vue'
 import NavigationPage from './docs/pages/NavigationPage.vue'
 import FeedbackPage from './docs/pages/FeedbackPage.vue'
+import ContentPage from './docs/pages/ContentPage.vue'
 import FunPage from './docs/pages/FunPage.vue'
 import SkillsPage from './docs/pages/SkillsPage.vue'
 
@@ -143,7 +145,8 @@ const navGroups: { title: string; items: QcMenuItem[] }[] = [
       { index: 'date', label: 'Date 日期与日历', icon: 'calendar' },
       { index: 'data', label: 'Data 数据展示', icon: 'tile' },
       { index: 'navigation', label: 'Navigation 导航', icon: 'menu' },
-      { index: 'feedback', label: 'Feedback 反馈', icon: 'info' }
+      { index: 'feedback', label: 'Feedback 反馈', icon: 'info' },
+      { index: 'content', label: 'Code & Markdown', icon: 'edit' }
     ]
   },
   {

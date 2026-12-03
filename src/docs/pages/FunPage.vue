@@ -1,9 +1,39 @@
 <template>
   <div class="doc-page">
-    <h2 class="page-title">Fun 趣味手绘组件（18 个）</h2>
+    <h2 class="page-title">Fun 趣味手绘组件（23 个）</h2>
     <p class="page-desc">
-      充分发挥蜡笔涂鸦与手账风格魅力的特色交互组件：青雀四连摸牌机、幸运决策转盘、圆环番茄钟、3D 翻翻卡、手绘拍立得、解压泡泡纸、撕页黄历、摇一摇抽签筒、涂鸦画板等。
+      充分发挥蜡笔涂鸦与手账风格魅力的特色交互组件：电子木鱼、手绘麻将骰子、火漆信封、复古白噪音磁带机、蜡笔打卡热力墙、青雀四连摸牌机、幸运转盘、圆环番茄钟等。
     </p>
+
+    <DemoBlock
+      title="WoodenFish 电子木鱼 & Dice 中式红点手绘骰子"
+      description="点击木鱼敲击带真实 Web Audio 合成木鱼声与漂浮「摸鱼功德 +1」（支持自动敲）；右侧支持 1–3 颗中式麻将红点骰子翻滚掷点。"
+      :code="fishDiceCode"
+    >
+      <div class="fun-pair">
+        <QcWoodenFish />
+        <QcDice @roll="(_, total) => QcMessage.info(`掷出总点数：${total}`)" />
+      </div>
+    </DemoBlock>
+
+    <DemoBlock
+      title="Envelope 火漆印手绘信封 & TapePlayer 复古白噪音磁带机"
+      description="点击红色「雀」字火漆印可拆开信封并滑出青雀密信；右侧磁带机播放时双卷轴旋转，用纯 Web Audio 实时合成茶馆细雨、仙舟微风与太卜书库白噪音。"
+      :code="envTapeCode"
+    >
+      <div class="fun-pair">
+        <QcEnvelope />
+        <QcTapePlayer />
+      </div>
+    </DemoBlock>
+
+    <DemoBlock
+      title="CheckinGrid 蜡笔打卡热力墙"
+      description="点击任意手绘小方格即可逐级涂色加深（4 档深浅），自动统计总打卡天数与近期连签天数，并随青雀 / 符玄 / 藿藿三套色盘实时换色。"
+      :code="checkinCode"
+    >
+      <QcCheckinGrid />
+    </DemoBlock>
 
     <DemoBlock
       title="TileDraw 雀绘四连摸牌机（专属彩蛋）"
@@ -209,7 +239,10 @@ import { ref } from 'vue'
 import {
   QcBubbleWrap,
   QcButton,
+  QcCheckinGrid,
+  QcDice,
   QcDoodlePad,
+  QcEnvelope,
   QcFlipCard,
   QcFortuneJar,
   QcGachaWheel,
@@ -223,10 +256,12 @@ import {
   QcSpeechBubble,
   QcStamp,
   QcStickyNote,
+  QcTapePlayer,
   QcTearCalendar,
   QcTicket,
   QcTileDraw,
   QcTimeline,
+  QcWoodenFish,
   type QcMoodValue,
   type QcTimelineItem
 } from '@/lib'
@@ -257,6 +292,12 @@ const timelineItems: QcTimelineItem[] = [
   { timestamp: '13:15', title: '躲过太卜大人巡查', description: '三秒收好帝垣琼玉，精准交上刚好及格的排班记录。', type: 'primary' },
   { timestamp: '16:40', title: '长乐天准点开桌', description: '约齐牌友连摸四张同花色，暗杠自摸大获全胜！', type: 'warning' }
 ]
+
+const fishDiceCode = `<QcWoodenFish label="摸鱼功德" />
+<QcDice @roll="(vals, total) => QcMessage.info(\`总点数：\${total}\`)" />`
+const envTapeCode = `<QcEnvelope title="太卜司摸鱼密信" sender="青雀 留" seal-text="雀" />
+<QcTapePlayer />`
+const checkinCode = `<QcCheckinGrid title="太卜司摸鱼打卡热力墙" :weeks="16" />`
 
 const tileDrawCode = `<QcTileDraw @win="(suit, count) => QcMessage.success(\`暗杠成功！共摸 \${count} 次\`)" />`
 const wheelPomoCode = `<QcGachaWheel :items="['乌龙拿铁', '抹茶奶盖', '冰美式', '柠檬茶']" @result="onResult" />

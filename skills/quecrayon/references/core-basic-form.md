@@ -164,3 +164,16 @@ function onSubmit() {
   </QcForm>
 </template>
 ```
+
+### `QcMarkdownEditor`
+Zero-dependency split-view Markdown editor with formatting toolbar, live preview, `Tab` indentation, `Ctrl+S` save event, copy, and `.md` export.
+- **Props**:
+  - `modelValue?: string`
+  - `placeholder?: string`
+  - `height?: string` (default `'380px'`)
+  - `mode?: QcMarkdownEditorMode` (`'split' | 'edit' | 'preview'`, default `'split'`)
+  - `readonly?: boolean`
+  - `showToolbar?: boolean` (default `true`)
+  - `showStatusBar?: boolean` (default `true`)
+  - `filename?: string` (default `'quecrayon-note.md'`, used for `.md` download)
+- **Emits**: `update:modelValue(value: string)`, `change(value: string)`, `save(value: string)`.

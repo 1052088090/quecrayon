@@ -64,16 +64,16 @@ document.documentElement.setAttribute('data-qc-boil', boil ? 'on' : 'off')
 - **Paper grain utility**: add class `.qc-paper-grain` on page containers for subtle dot-grain paper texture.
 - **Core CSS variables**: `--qc-ink`, `--qc-ink-soft`, `--qc-ink-muted`, `--qc-line-soft`, `--qc-paper`, `--qc-paper-warm`, `--qc-paper-deep`, `--qc-primary`, `--qc-primary-light`, `--qc-success`, `--qc-warning`, `--qc-danger`, `--qc-info`, `--qc-blush`, `--qc-white`, `--qc-font`, `--qc-font-mono`, `--qc-shadow-float`.
 
-## Component Catalog (54 Exports)
+## Component Catalog (57 Exports)
 
 Read the matching reference file before writing non-trivial props, slots, or TypeScript types for a category:
 
-- **Core, Basic & Form (17 components)** → read [`references/core-basic-form.md`](references/core-basic-form.md)
+- **Core, Basic & Form (18 components)** → read [`references/core-basic-form.md`](references/core-basic-form.md)
   - Core: `QcFilters`, `QcSurface`, `QcIcon`
   - Basic: `QcButton`, `QcTag`, `QcBadge`, `QcDivider`, `QcScrollbar`
-  - Form: `QcInput`, `QcSelect`, `QcCheckbox`, `QcRadioGroup`, `QcSwitch`, `QcSlider`, `QcDatePicker`, `QcForm`, `QcFormItem`
-- **Data, Navigation & Feedback (19 exports)** → read [`references/data-nav-feedback.md`](references/data-nav-feedback.md)
-  - Data: `QcCard`, `QcTable`, `QcPagination`, `QcProgress`, `QcCalendar`, `QcJournalCalendar`, `QcEmpty`
+  - Form: `QcInput`, `QcSelect`, `QcCheckbox`, `QcRadioGroup`, `QcSwitch`, `QcSlider`, `QcDatePicker`, `QcForm`, `QcFormItem`, `QcMarkdownEditor`
+- **Data, Navigation & Feedback (21 exports)** → read [`references/data-nav-feedback.md`](references/data-nav-feedback.md)
+  - Data & Code/Markdown: `QcCard`, `QcTable`, `QcPagination`, `QcProgress`, `QcCalendar`, `QcJournalCalendar`, `QcEmpty`, `QcCodeBlock`, `QcMarkdownViewer`
   - Navigation: `QcTabs`, `QcMenu`, `QcBreadcrumb`, `QcDropdown`, `QcSteps`
   - Feedback: `QcDialog`, `QcDrawer`, `QcAlert`, `QcTooltip`, `QcPopover`, `QcMessage`
 - **Fun Interactive Widgets (18 components)** → read [`references/fun-components.md`](references/fun-components.md)
